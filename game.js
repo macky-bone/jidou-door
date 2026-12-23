@@ -20,7 +20,7 @@ const L={
  none:['だれもいません。','風で開いたことにしましょう。','店員がこちらを見ました。']};
 
 /* ---------- 画面 ---------- */
-const cv=$('cv'),rd=new T.WebGLRenderer({canvas:cv,antialias:false,powerPreference:'high-performance'});rd.toneMapping=T.NoToneMapping;rd.outputColorSpace=T.LinearSRGBColorSpace;
+const cv=$('cv'),rd=(()=>{try{return new T.WebGLRenderer({canvas:cv,antialias:false,powerPreference:'high-performance'})}catch(e){$('go').textContent='3D表示が使えません';$('pb').hidden=true;throw e}})();rd.toneMapping=T.NoToneMapping;rd.outputColorSpace=T.LinearSRGBColorSpace;
 const sc=new T.Scene(),PW=2048,PH=1422,cam=new T.PerspectiveCamera(2*Math.atan(Math.tan(42*Math.PI/180)*PH/PW)*180/Math.PI,PW/PH,.1,60);cam.position.set(.42,2.5,3.75);cam.lookAt(0,1.02,0);
 const TX=new T.TextureLoader(),tex=(u,srgb)=>TX.loadAsync(u).then(t=>{t.colorSpace=srgb?T.SRGBColorSpace:T.NoColorSpace;t.flipY=false;t.anisotropy=4;return t});
 let rt,VW=1,VH=1,crop={x:0,y:0,w:PW,h:PH},zoom=0,zc=[1030,560],shake=0;
